@@ -8,35 +8,56 @@ struct NotificationsView: View {
 
             Section("Missed Doses") {
 
-                Label(
-                    "Atenolol was missed",
-                    systemImage: "exclamationmark.triangle.fill"
+                notificationRow(
+                    text: "Atenolol was missed",
+                    icon: "exclamationmark.triangle.fill",
+                    color: .orange
                 )
-                .foregroundColor(.orange)
             }
 
             Section("Upcoming Medications") {
 
-                Label(
-                    "Vitamin D due in 30 minutes",
-                    systemImage: "bell.fill"
+                notificationRow(
+                    text: "Vitamin D due in 30 minutes",
+                    icon: "bell.fill",
+                    color: .blue
                 )
-                .foregroundColor(.blue)
             }
 
             Section("Completed") {
 
-                Label(
-                    "Metformin taken today",
-                    systemImage: "checkmark.circle.fill"
+                notificationRow(
+                    text: "Metformin taken today",
+                    icon: "checkmark.circle.fill",
+                    color: .green
                 )
-                .foregroundColor(.green)
             }
         }
         .navigationTitle("Notifications")
     }
+
+    // NEW: one notification row.
+    // The icon sits in a soft coloured circle, and the text stays dark so it is easy to read.
+    func notificationRow(text: String, icon: String, color: Color) -> some View {
+
+        HStack(spacing: 14) {
+
+            Image(systemName: icon)
+                .foregroundColor(color)
+                .frame(width: 38, height: 38)
+                .background(color.opacity(0.15))
+                .clipShape(Circle())
+
+            Text(text)
+                .font(.body)
+                .fontWeight(.medium)
+        }
+        .padding(.vertical, 4)
+    }
 }
 
 #Preview {
-    NotificationsView()
+    NavigationStack {
+        NotificationsView()
+    }
 }

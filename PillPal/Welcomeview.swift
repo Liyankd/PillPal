@@ -1,6 +1,10 @@
- import SwiftUI
+import SwiftUI
 
 struct WelcomeView: View {
+
+    // NEW: starts as false, becomes true when the screen appears.
+    // We use it to fade and slide the content in.
+    @State private var showContent = false
 
     var body: some View {
 
@@ -8,66 +12,63 @@ struct WelcomeView: View {
 
             ZStack {
 
+                // Soft blue at the top fading into the normal background.
+                // Color(.systemBackground) is white in light mode and black in dark mode.
                 LinearGradient(
                     colors: [
-                        Color.blue.opacity(0.15),
-                        Color.white
+                        Color.blue.opacity(0.18),
+                        Color(.systemBackground)
                     ],
                     startPoint: .top,
                     endPoint: .bottom
                 )
                 .ignoresSafeArea()
 
-                VStack(spacing: 25) {
+                VStack(spacing: 24) {
 
                     Spacer()
 
+                    // NEW: the pill icon now sits inside a blue circle
                     Image(systemName: "pills.fill")
-                        .font(.system(size: 90))
-                        .foregroundColor(.blue)
+                        .font(.system(size: 55))
+                        .foregroundColor(.white)
+                        .frame(width: 120, height: 120)
+                        .background(Color.blue)
+                        .clipShape(Circle())
+                        .shadow(color: .blue.opacity(0.3), radius: 10, y: 5)
+                        .scaleEffect(showContent ? 1 : 0.6)
 
-                    Text("PillPal")
-                        .font(.system(size: 40))
-                        .fontWeight(.bold)
+                    VStack(spacing: 8) {
 
-                    Text("Never miss a medication again.")
-                        .font(.title3)
-                        .foregroundColor(.secondary)
+                        Text("PillPal")
+                            .font(.system(size: 40, weight: .bold))
 
-                    Text("""
-Track doses, build healthy habits,
-and stay on top of your treatment.
-""")
-                    .multilineTextAlignment(.center)
-                    .foregroundColor(.gray)
-
-                    VStack(alignment: .leading,
-                           spacing: 15) {
-
-                        Label(
-                            "Easy medication tracking",
-                            systemImage: "checkmark.circle.fill"
-                        )
-
-                        Label(
-                            "Daily reminders",
-                            systemImage: "bell.fill"
-                        )
-
-                        Label(
-                            "Clear medication history",
-                            systemImage: "clock.fill"
-                        )
-
+                        Text("Never miss a medication again.")
+                            .font(.title3)
+                            .fontWeight(.medium)
+                            .foregroundColor(.secondary)
                     }
-                    .padding()
-                    .frame(maxWidth: .infinity)
-                    .background(.white)
+
+                    Text("Track doses, build healthy habits,\nand stay on top of your treatment.")
+                        .font(.subheadline)
+                        .multilineTextAlignment(.center)
+                        .foregroundColor(.gray)
+
+                    // Feature list inside a white card
+                    VStack(alignment: .leading, spacing: 16) {
+
+                        featureRow(text: "Easy medication tracking", icon: "checkmark.circle.fill")
+
+                        featureRow(text: "Daily reminders", icon: "bell.fill")
+
+                        featureRow(text: "Clear medication history", icon: "clock.fill")
+                    }
+                    .padding(20)
+                    .background(Color(.systemBackground))
                     .cornerRadius(20)
-                    .shadow(
-                        color: .black.opacity(0.05),
-                        radius: 6
-                    )
+                    .shadow(color: .black.opacity(0.06), radius: 10, y: 4)
+                    .opacity(showContent ? 1 : 0)
+                    .offset(y: showContent ? 0 : 20)
 
                     Spacer()
 
@@ -78,27 +79,46 @@ and stay on top of your treatment.
                     } label: {
 
                         Text("Get Started")
-
-                            .fontWeight(.semibold)
-
+                            .font(.headline)
                             .frame(maxWidth: .infinity)
-
                             .padding()
-
-                            .background(.blue)
-
+                            .background(Color.blue)
                             .foregroundColor(.white)
-
-                            .cornerRadius(15)
+                            .cornerRadius(16)
+                            .shadow(color: .blue.opacity(0.3), radius: 8, y: 4)
                     }
-
                 }
-                .padding()
+                .padding(24)
             }
+            .onAppear {
+
+                // NEW: a gentle animation when the app opens
+                withAnimation(.easeOut(duration: 0.6)) {
+                    showContent = true
+                }
+            }
+        }
+    }
+
+    // NEW: one row of the feature list (icon + text).
+    // Writing it once here saves us from repeating the same code three times.
+    func featureRow(text: String, icon: String) -> some View {
+
+        HStack(spacing: 12) {
+
+            Image(systemName: icon)
+                .foregroundColor(.blue)
+                .frame(width: 28)
+
+            Text(text)
+                .fontWeight(.medium)
+
+            Spacer()
         }
     }
 }
 
 #Preview {
     WelcomeView()
+        .environmentObject(AppData())
 }

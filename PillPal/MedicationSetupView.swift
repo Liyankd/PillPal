@@ -29,45 +29,56 @@ struct MedicationSetupView: View {
 
         ScrollView {
 
-            VStack(spacing: 20) {
+            VStack(alignment: .leading, spacing: 20) {
 
-                Text("Add Your Medication")
-                    .font(.largeTitle)
-                    .bold()
+                // Header
+                VStack(alignment: .leading, spacing: 8) {
 
-                Text("Let's build your medication schedule.")
-                    .foregroundColor(.gray)
+                    Text("Add Your Medication")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
 
-                TextField(
-                    "Medication Name",
-                    text: $medicationName
-                )
-                .textFieldStyle(.roundedBorder)
+                    Text("Let's build your medication schedule.")
+                        .font(.subheadline)
+                        .foregroundColor(.gray)
+                }
 
-                TextField(
-                    "Dosage (e.g. 50mg)",
-                    text: $dosage
-                )
-                .textFieldStyle(.roundedBorder)
+                // CARD 1: name and dosage
+                VStack(alignment: .leading, spacing: 12) {
 
-                VStack(alignment: .leading) {
+                    Text("Medication Details")
+                        .font(.headline)
+
+                    TextField("Medication Name", text: $medicationName)
+                        .padding()
+                        .background(Color(.systemGray6))
+                        .cornerRadius(12)
+
+                    TextField("Dosage (e.g. 50mg)", text: $dosage)
+                        .padding()
+                        .background(Color(.systemGray6))
+                        .cornerRadius(12)
+                }
+                .padding()
+                .background(Color(.systemBackground))
+                .cornerRadius(16)
+                .shadow(color: .black.opacity(0.05), radius: 6, y: 3)
+
+                // CARD 2: schedule
+                VStack(alignment: .leading, spacing: 18) {
 
                     Text("How many times a day?")
                         .font(.headline)
 
-                    Picker(
-                        "",
-                        selection: $timesPerDay
-                    ) {
+                    Picker("", selection: $timesPerDay) {
 
                         ForEach(1...4, id: \.self) {
                             Text("\($0)")
                         }
                     }
                     .pickerStyle(.segmented)
-                }
 
-                VStack(alignment: .leading) {
+                    Divider()
 
                     Text("How many days a week?")
                         .font(.headline)
@@ -77,12 +88,8 @@ struct MedicationSetupView: View {
                         value: $daysPerWeek,
                         in: 1...7
                     )
-                }
-                .background(Color.white)
 
-                
-                
-                VStack(alignment: .leading) {
+                    Divider()
 
                     Text("Select Days")
                         .font(.headline)
@@ -107,119 +114,127 @@ struct MedicationSetupView: View {
                             } label: {
 
                                 Text(day.prefix(1))
-
                                     .fontWeight(.bold)
-
-                                    .frame(
-                                        width: 45,
-                                        height: 45
-                                    )
-
+                                    .frame(width: 40, height: 40)
                                     .background(
-
                                         selectedDays.contains(day)
-
                                         ? Color.blue
-
-                                        : Color.gray.opacity(0.2)
+                                        : Color(.systemGray6)
                                     )
-
                                     .foregroundColor(
                                         selectedDays.contains(day)
-
                                         ? .white
-
-                                        : .black
+                                        : .primary
                                     )
-
                                     .clipShape(Circle())
+                                    // NEW: a selected day grows a little
+                                    .scaleEffect(selectedDays.contains(day) ? 1.08 : 1.0)
+                            }
+
+                            if day != "Sun" {
+                                Spacer()
                             }
                         }
                     }
-                }
+                    // NEW: animate the colour change when a day is tapped
+                    .animation(.easeInOut(duration: 0.2), value: selectedDays)
 
-                VStack(alignment: .leading) {
+                    Divider()
 
                     Text("Send Missed Dose Reminder After")
                         .font(.headline)
 
-                    Picker(
-                        "",
-                        selection: $reminderDelay
-                    ) {
+                    Picker("", selection: $reminderDelay) {
 
-                        Text("15 min")
-                            .tag("15 minutes")
+                        Text("15 min").tag("15 minutes")
 
-                        Text("30 min")
-                            .tag("30 minutes")
+                        Text("30 min").tag("30 minutes")
 
-                        Text("1 hour")
-                            .tag("1 hour")
+                        Text("1 hour").tag("1 hour")
 
-                        Text("2 hours")
-                            .tag("2 hours")
+                        Text("2 hours").tag("2 hours")
                     }
                     .pickerStyle(.segmented)
                 }
+                .padding()
+                .background(Color(.systemBackground))
+                .cornerRadius(16)
+                .shadow(color: .black.opacity(0.05), radius: 6, y: 3)
 
-                Button("Add Medication") {
+                // Add button
+                Button {
 
-                    let medication =
-                    Medication(
+                    let medication = Medication(
                         name: medicationName,
                         dosage: dosage,
                         timesPerDay: timesPerDay,
-                        selectedDays: Array(selectedDays),
+                        selectedDays: selectedDays,
                         reminderDelay: reminderDelay
                     )
 
-                    appData.medications.append(medication)
+                    // NEW: the new card slides in smoothly
+                    withAnimation {
+                        appData.medications.append(medication)
+                    }
 
                     medicationName = ""
                     dosage = ""
+
+                } label: {
+
+                    Label("Add Medication", systemImage: "plus.circle.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        // NEW: the button is grey until a name is typed
+                        .background(medicationName.isEmpty ? Color.gray.opacity(0.4) : Color.blue)
+                        .foregroundColor(.white)
+                        .cornerRadius(16)
                 }
-                .buttonStyle(.borderedProminent)
+                .disabled(medicationName.isEmpty)
 
-                Divider()
+                // List of medications added so far
+                if !appData.medications.isEmpty {
 
-                Text("Current Medications")
-                    .font(.headline)
+                    Text("Current Medications")
+                        .font(.title3)
+                        .fontWeight(.bold)
+                        .padding(.top, 8)
+                }
 
                 ForEach(appData.medications) { medication in
 
-                    VStack(
-                        alignment: .leading
-                    ) {
+                    HStack(spacing: 14) {
 
-                        Text(
-                            "💊 \(medication.name)"
-                        )
-                        .font(.headline)
+                        Image(systemName: "pills.fill")
+                            .foregroundColor(.blue)
+                            .frame(width: 44, height: 44)
+                            .background(Color.blue.opacity(0.12))
+                            .clipShape(Circle())
 
-                        Text(
-                            medication.dosage
-                        )
+                        VStack(alignment: .leading, spacing: 4) {
 
-                        Text(
-                            "\(medication.timesPerDay)x daily"
-                        )
+                            Text(medication.name)
+                                .font(.headline)
 
-                        Text(
-                            medication.selectedDays.joined(separator: ", ")
-                        )
+                            Text("\(medication.dosage) • \(medication.timesPerDay)x daily")
+                                .font(.subheadline)
+                                .foregroundColor(.gray)
 
+                            if !medication.selectedDays.isEmpty {
+
+                                Text(medication.selectedDays.joined(separator: ", "))
+                                    .font(.caption)
+                                    .foregroundColor(.blue)
+                            }
+                        }
+
+                        Spacer()
                     }
-                    .frame(
-                        maxWidth: .infinity,
-                        alignment: .leading
-                    )
                     .padding()
-                    .background(
-                        Color.white
-                    )
-                    .cornerRadius(15)
-                    .shadow(radius: 2)
+                    .background(Color(.systemBackground))
+                    .cornerRadius(16)
+                    .shadow(color: .black.opacity(0.05), radius: 6, y: 3)
                 }
 
                 NavigationLink {
@@ -229,22 +244,27 @@ struct MedicationSetupView: View {
                 } label: {
 
                     Text("Finish Setup")
+                        .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(.green)
+                        .background(Color.green)
                         .foregroundColor(.white)
-                        .cornerRadius(15)
+                        .cornerRadius(16)
+                        .shadow(color: .green.opacity(0.3), radius: 8, y: 4)
                 }
+                .padding(.top, 8)
             }
-            .padding()
+            .padding(20)
         }
+        // NEW: light grey page background so the white cards stand out
+        .background(Color(.systemGroupedBackground))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 #Preview {
-
     NavigationStack {
-
         MedicationSetupView()
+            .environmentObject(AppData())
     }
 }

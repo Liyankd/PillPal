@@ -21,6 +21,7 @@
 		4266825E30B5861B000608AD /* PillPalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4266825D30B5861B000608AD /* PillPalTests.swift */; };
 		4266826830B5861B000608AD /* PillPalUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4266826730B5861B000608AD /* PillPalUITests.swift */; };
 		4266826A30B5861B000608AD /* PillPalUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4266826930B5861B000608AD /* PillPalUITestsLaunchTests.swift */; };
+		429C832B30BDB31600D7AE4E /* RegistrationCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 429C832A30BDB31600D7AE4E /* RegistrationCompleteView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -58,6 +59,7 @@
 		4266826330B5861B000608AD /* PillPalUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PillPalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4266826730B5861B000608AD /* PillPalUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillPalUITests.swift; sourceTree = "<group>"; };
 		4266826930B5861B000608AD /* PillPalUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillPalUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		429C832A30BDB31600D7AE4E /* RegistrationCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationCompleteView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -109,14 +111,15 @@
 			isa = PBXGroup;
 			children = (
 				4266824C30B58618000608AD /* PillPalApp.swift */,
-				422D268C30B5DA0200ED7C48 /* History.swift */,
-				422D268A30B5D70400ED7C48 /* AppData.swift */,
-				422D268830B5D4D900ED7C48 /* Notifications.swift */,
-				422D268630B5CC5600ED7C48 /* Medications.swift */,
 				422D267C30B5C3C900ED7C48 /* Welcomeview.swift */,
 				422D268230B5C6D400ED7C48 /* RegisterView.swift */,
-				422D268030B5C40800ED7C48 /* Homeview.swift */,
+				429C832A30BDB31600D7AE4E /* RegistrationCompleteView.swift */,
 				422D267E30B5C3EA00ED7C48 /* MedicationSetupView.swift */,
+				422D268030B5C40800ED7C48 /* Homeview.swift */,
+				422D268C30B5DA0200ED7C48 /* History.swift */,
+				422D268830B5D4D900ED7C48 /* Notifications.swift */,
+				422D268A30B5D70400ED7C48 /* AppData.swift */,
+				422D268630B5CC5600ED7C48 /* Medications.swift */,
 				4266825030B5861B000608AD /* Assets.xcassets */,
 				4266825230B5861B000608AD /* Preview Content */,
 			);
@@ -278,6 +281,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				429C832B30BDB31600D7AE4E /* RegistrationCompleteView.swift in Sources */,
 				422D268930B5D4D900ED7C48 /* Notifications.swift in Sources */,
 				4266824D30B58618000608AD /* PillPalApp.swift in Sources */,
 				422D268730B5CC5600ED7C48 /* Medications.swift in Sources */,
