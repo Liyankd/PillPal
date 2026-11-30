@@ -9,9 +9,16 @@ import SwiftUI
 
 @main
 struct PillPalApp: App {
+
+    @StateObject var appData = AppData()
+
     var body: some Scene {
+
         WindowGroup {
-            ContentView()
+
+            WelcomeView()
+                .environmentObject(appData)
         }
     }
 }
+

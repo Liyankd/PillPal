@@ -7,12 +7,50 @@
 
 import SwiftUI
 
-struct History: View {
+struct HistoryView: View {
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        List {
+
+            Section("Today") {
+
+                Label(
+                    "Panadol - Taken",
+                    systemImage: "checkmark.circle.fill"
+                )
+                .foregroundColor(.green)
+
+                Label(
+                    "Vitamin D - Taken",
+                    systemImage: "checkmark.circle.fill"
+                )
+                .foregroundColor(.green)
+            }
+
+            Section("Yesterday") {
+
+                Label(
+                    "Amoxicillin - Missed",
+                    systemImage: "xmark.circle.fill"
+                )
+                .foregroundColor(.red)
+
+                Label(
+                    "Vitamin D - Taken",
+                    systemImage: "checkmark.circle.fill"
+                )
+                .foregroundColor(.green)
+            }
+        }
+        .navigationTitle("History")
     }
 }
 
 #Preview {
-    History()
+
+    NavigationStack {
+
+        HistoryView()
+    }
 }

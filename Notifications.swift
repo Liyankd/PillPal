@@ -1,18 +1,42 @@
-//
-//  Notifications.swift
-//  PillPal
-//
-//  Created by Gaming Space on 24/11/2026.
-//
-
 import SwiftUI
 
-struct Notifications: View {
+struct NotificationsView: View {
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+
+        List {
+
+            Section("Missed Doses") {
+
+                Label(
+                    "Atenolol was missed",
+                    systemImage: "exclamationmark.triangle.fill"
+                )
+                .foregroundColor(.orange)
+            }
+
+            Section("Upcoming Medications") {
+
+                Label(
+                    "Vitamin D due in 30 minutes",
+                    systemImage: "bell.fill"
+                )
+                .foregroundColor(.blue)
+            }
+
+            Section("Completed") {
+
+                Label(
+                    "Metformin taken today",
+                    systemImage: "checkmark.circle.fill"
+                )
+                .foregroundColor(.green)
+            }
+        }
+        .navigationTitle("Notifications")
     }
 }
 
 #Preview {
-    Notifications()
+    NotificationsView()
 }

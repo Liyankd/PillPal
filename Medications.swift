@@ -1,8 +1,16 @@
-//
-//  Medications.swift
-//  PillPal
-//
-//  Created by Gaming Space on 24/11/2026.
-//
-
 import Foundation
+
+struct Medication: Identifiable {
+
+    let id = UUID()
+
+    var name: String
+
+    var dosage: String
+
+    var timesPerDay: Int
+
+    var selectedDays: [String]
+
+    var reminderDelay: String
+}
