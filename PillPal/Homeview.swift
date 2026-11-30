@@ -203,9 +203,24 @@ struct HomeView: View {
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Home")
         .navigationBarTitleDisplayMode(.inline)
-        // CHANGED: the bell button and the "View Medication History" button
-        // were removed, because History and Notifications are now tabs
-        // in the bottom tab bar (see MainTabView.swift).
+        // CHANGED: the "View Medication History" button was removed,
+        // because History is now a tab in the bottom tab bar.
+        // The bell button (top right) opens the Notifications screen.
+        .toolbar {
+
+            ToolbarItem(placement: .topBarTrailing) {
+
+                NavigationLink {
+
+                    NotificationsView()
+
+                } label: {
+
+                    Image(systemName: "bell.fill")
+                        .foregroundColor(.blue)
+                }
+            }
+        }
     }
 }
 

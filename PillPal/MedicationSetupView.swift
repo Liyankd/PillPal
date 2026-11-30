@@ -7,13 +7,13 @@ struct MedicationSetupView: View {
 
     @State private var timesPerDay = 1
 
-    @State private var daysPerWeek = 7
+    // CHANGED: the counter starts at 1 day
+    @State private var daysPerWeek = 1
 
     @State private var reminderDelay = "30 minutes"
 
-    // CHANGED: all 7 days are selected at the start,
-    // because "days a week" starts at 7
-    @State private var selectedDays: [String] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    // No days are selected at the start
+    @State private var selectedDays: [String] = []
 
     @EnvironmentObject var appData: AppData
 
@@ -124,7 +124,10 @@ struct MedicationSetupView: View {
 
                             } label: {
 
-                                Text(day.prefix(1))
+                                // CHANGED: shows "Mon", "Tue"... instead of one letter.
+                                // A smaller font keeps all 7 circles on one line.
+                                Text(day)
+                                    .font(.caption)
                                     .fontWeight(.bold)
                                     .frame(width: 40, height: 40)
                                     .background(

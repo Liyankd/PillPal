@@ -1,6 +1,7 @@
 import SwiftUI
 
-// NEW: the bar at the bottom of the screen with the app's main pages.
+// NEW: the bar at the bottom of the screen with the app's 3 main pages.
+// Notifications is opened from the bell button on the Home screen.
 // Each tab has its own NavigationStack so it can show a title and open other screens.
 struct MainTabView: View {
 
@@ -27,13 +28,6 @@ struct MainTabView: View {
             }
             .tabItem {
                 Label("History", systemImage: "clock.fill")
-            }
-
-            NavigationStack {
-                NotificationsView()
-            }
-            .tabItem {
-                Label("Notifications", systemImage: "bell.fill")
             }
         }
     }

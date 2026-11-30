@@ -17,6 +17,8 @@ class AppData: ObservableObject {
 
     @Published var email = ""
 
+    @Published var caregiverEmail = ""
+
     // NEW: false = show the Welcome screen, true = show the tab bar.
     // Set to true by "Finish Setup" (new users) or "Sign In" (existing users).
     @Published var isSignedIn = false
