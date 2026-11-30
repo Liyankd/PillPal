@@ -22,6 +22,8 @@
 		4266826830B5861B000608AD /* PillPalUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4266826730B5861B000608AD /* PillPalUITests.swift */; };
 		4266826A30B5861B000608AD /* PillPalUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4266826930B5861B000608AD /* PillPalUITestsLaunchTests.swift */; };
 		429C832B30BDB31600D7AE4E /* RegistrationCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 429C832A30BDB31600D7AE4E /* RegistrationCompleteView.swift */; };
+		429C833030BDB92A00D7AE4E /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 429C832F30BDB92A00D7AE4E /* MainTabView.swift */; };
+		429C833230BDBA0D00D7AE4E /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 429C833130BDBA0D00D7AE4E /* LoginView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +62,8 @@
 		4266826730B5861B000608AD /* PillPalUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillPalUITests.swift; sourceTree = "<group>"; };
 		4266826930B5861B000608AD /* PillPalUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillPalUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		429C832A30BDB31600D7AE4E /* RegistrationCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationCompleteView.swift; sourceTree = "<group>"; };
+		429C832F30BDB92A00D7AE4E /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		429C833130BDBA0D00D7AE4E /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +94,7 @@
 		4266824030B58618000608AD = {
 			isa = PBXGroup;
 			children = (
+				429C833130BDBA0D00D7AE4E /* LoginView.swift */,
 				4266824B30B58618000608AD /* PillPal */,
 				4266825C30B5861B000608AD /* PillPalTests */,
 				4266826630B5861B000608AD /* PillPalUITests */,
@@ -112,6 +117,7 @@
 			children = (
 				4266824C30B58618000608AD /* PillPalApp.swift */,
 				422D267C30B5C3C900ED7C48 /* Welcomeview.swift */,
+				429C832F30BDB92A00D7AE4E /* MainTabView.swift */,
 				422D268230B5C6D400ED7C48 /* RegisterView.swift */,
 				429C832A30BDB31600D7AE4E /* RegistrationCompleteView.swift */,
 				422D267E30B5C3EA00ED7C48 /* MedicationSetupView.swift */,
@@ -286,6 +292,8 @@
 				4266824D30B58618000608AD /* PillPalApp.swift in Sources */,
 				422D268730B5CC5600ED7C48 /* Medications.swift in Sources */,
 				422D268330B5C6D400ED7C48 /* RegisterView.swift in Sources */,
+				429C833030BDB92A00D7AE4E /* MainTabView.swift in Sources */,
+				429C833230BDBA0D00D7AE4E /* LoginView.swift in Sources */,
 				422D268D30B5DA0200ED7C48 /* History.swift in Sources */,
 				422D268130B5C40800ED7C48 /* Homeview.swift in Sources */,
 				422D267F30B5C3EA00ED7C48 /* MedicationSetupView.swift in Sources */,

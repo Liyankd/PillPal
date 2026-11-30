@@ -2,7 +2,7 @@
 //  PillPalApp.swift
 //  PillPal
 //
-//  Created by Gaming Space on 15/11/2026.
+//  Created by Gaming Space on 24/11/2026.
 //
 
 import SwiftUI
@@ -16,9 +16,18 @@ struct PillPalApp: App {
 
         WindowGroup {
 
-            WelcomeView()
-                .environmentObject(appData)
+            // CHANGED: show the Welcome screen until the user registers or
+            // signs in, then show the tab bar instead.
+            if appData.isSignedIn {
+
+                MainTabView()
+                    .environmentObject(appData)
+
+            } else {
+
+                WelcomeView()
+                    .environmentObject(appData)
+            }
         }
     }
 }
-

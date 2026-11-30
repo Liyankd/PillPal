@@ -72,20 +72,42 @@ struct WelcomeView: View {
 
                     Spacer()
 
-                    NavigationLink {
+                    // CHANGED: "Get Started" was replaced by two buttons.
+                    // Register = new users, Sign In = users who already registered.
+                    VStack(spacing: 12) {
 
-                        RegisterView()
+                        // Main button (filled blue)
+                        NavigationLink {
 
-                    } label: {
+                            RegisterView()
 
-                        Text("Get Started")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.blue)
-                            .foregroundColor(.white)
-                            .cornerRadius(16)
-                            .shadow(color: .blue.opacity(0.3), radius: 8, y: 4)
+                        } label: {
+
+                            Text("Register")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.blue)
+                                .foregroundColor(.white)
+                                .cornerRadius(16)
+                                .shadow(color: .blue.opacity(0.3), radius: 8, y: 4)
+                        }
+
+                        // Second button (light blue), so it is clear which one is the main action
+                        NavigationLink {
+
+                            LoginView()
+
+                        } label: {
+
+                            Text("Sign In")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.blue.opacity(0.12))
+                                .foregroundColor(.blue)
+                                .cornerRadius(16)
+                        }
                     }
                 }
                 .padding(24)

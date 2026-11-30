@@ -11,7 +11,9 @@ struct MedicationSetupView: View {
 
     @State private var reminderDelay = "30 minutes"
 
-    @State private var selectedDays: [String] = []
+    // CHANGED: all 7 days are selected at the start,
+    // because "days a week" starts at 7
+    @State private var selectedDays: [String] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
     @EnvironmentObject var appData: AppData
 
@@ -88,6 +90,15 @@ struct MedicationSetupView: View {
                         value: $daysPerWeek,
                         in: 1...7
                     )
+                    // NEW: runs every time the stepper value changes.
+                    // 7 days a week means every day, so we select all days.
+                    .onChange(of: daysPerWeek) {
+                        if daysPerWeek == 7 {
+                            withAnimation {
+                                selectedDays = days
+                            }
+                        }
+                    }
 
                     Divider()
 
@@ -237,22 +248,31 @@ struct MedicationSetupView: View {
                     .shadow(color: .black.opacity(0.05), radius: 6, y: 3)
                 }
 
-                NavigationLink {
+                // CHANGED: "Finish Setup" only shows during registration.
+                // When this screen is opened from the Medications tab,
+                // the user is already signed in, so the button is hidden.
+                if !appData.isSignedIn {
 
-                    HomeView()
+                    Button {
 
-                } label: {
+                        // Switches the whole app to the tab bar (see PillPalApp.swift)
+                        withAnimation {
+                            appData.isSignedIn = true
+                        }
 
-                    Text("Finish Setup")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.green)
-                        .foregroundColor(.white)
-                        .cornerRadius(16)
-                        .shadow(color: .green.opacity(0.3), radius: 8, y: 4)
+                    } label: {
+
+                        Text("Finish Setup")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(Color.green)
+                            .foregroundColor(.white)
+                            .cornerRadius(16)
+                            .shadow(color: .green.opacity(0.3), radius: 8, y: 4)
+                    }
+                    .padding(.top, 8)
                 }
-                .padding(.top, 8)
             }
             .padding(20)
         }

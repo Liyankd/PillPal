@@ -76,8 +76,6 @@ struct HomeView: View {
         // CHANGED: this screen is opened from MedicationSetupView, which is
         // already inside the NavigationStack from WelcomeView. A second
         // NavigationStack here caused problems, so it was removed.
-        // The "View Medication History" button was also outside the screen's
-        // main layout, so it is now inside the ScrollView.
         ScrollView {
 
             VStack(alignment: .leading, spacing: 20) {
@@ -85,7 +83,7 @@ struct HomeView: View {
                 // Greeting
                 VStack(alignment: .leading, spacing: 6) {
 
-                    Text("Hi \(displayName) 👋")
+                    Text("Hi \(displayName)")
                         .font(.largeTitle)
                         .fontWeight(.bold)
 
@@ -137,6 +135,10 @@ struct HomeView: View {
                             .foregroundColor(.gray)
 
                         Text("No medications added yet.")
+                            .foregroundColor(.gray)
+
+                        Text("Add one in the Medications tab.")
+                            .font(.subheadline)
                             .foregroundColor(.gray)
                     }
                     .frame(maxWidth: .infinity)
@@ -195,43 +197,15 @@ struct HomeView: View {
                     .cornerRadius(16)
                     .shadow(color: .black.opacity(0.05), radius: 6, y: 3)
                 }
-
-                NavigationLink {
-
-                    HistoryView()
-
-                } label: {
-
-                    Label("View Medication History", systemImage: "clock.arrow.circlepath")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color.blue.opacity(0.12))
-                        .foregroundColor(.blue)
-                        .cornerRadius(16)
-                }
-                .padding(.top, 8)
             }
             .padding(20)
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Home")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-
-            ToolbarItem(placement: .topBarTrailing) {
-
-                NavigationLink {
-
-                    NotificationsView()
-
-                } label: {
-
-                    Image(systemName: "bell.fill")
-                        .foregroundColor(.blue)
-                }
-            }
-        }
+        // CHANGED: the bell button and the "View Medication History" button
+        // were removed, because History and Notifications are now tabs
+        // in the bottom tab bar (see MainTabView.swift).
     }
 }
 

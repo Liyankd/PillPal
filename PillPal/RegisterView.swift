@@ -8,7 +8,6 @@ struct RegisterView: View {
     @State private var age = ""
     @State private var condition = ""
     @State private var email = ""
-    @State private var caregiverEmail = ""
 
     @State private var navigateToNextScreen = false
 
@@ -72,24 +71,12 @@ struct RegisterView: View {
                     .background(Color(.systemGray6))
                     .cornerRadius(12)
 
-                Text("Caregiver Email (Optional)")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-
-                TextField("caregiver@example.com", text: $caregiverEmail)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .padding()
-                    .background(Color(.systemGray6))
-                    .cornerRadius(12)
-
                 Button {
 
                     appData.userName = name
                     appData.age = age
                     appData.condition = condition
                     appData.email = email
-                    appData.caregiverEmail = caregiverEmail
 
                     navigateToNextScreen = true
 
