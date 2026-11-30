@@ -11,7 +11,6 @@
 		422D267F30B5C3EA00ED7C48 /* MedicationSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422D267E30B5C3EA00ED7C48 /* MedicationSetupView.swift */; };
 		422D268130B5C40800ED7C48 /* Homeview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422D268030B5C40800ED7C48 /* Homeview.swift */; };
 		422D268330B5C6D400ED7C48 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422D268230B5C6D400ED7C48 /* RegisterView.swift */; };
-		422D268530B5C77400ED7C48 /* RegisterComplete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422D268430B5C77400ED7C48 /* RegisterComplete.swift */; };
 		422D268730B5CC5600ED7C48 /* Medications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422D268630B5CC5600ED7C48 /* Medications.swift */; };
 		422D268930B5D4D900ED7C48 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422D268830B5D4D900ED7C48 /* Notifications.swift */; };
 		422D268B30B5D70400ED7C48 /* AppData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 422D268A30B5D70400ED7C48 /* AppData.swift */; };
@@ -46,7 +45,6 @@
 		422D267E30B5C3EA00ED7C48 /* MedicationSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationSetupView.swift; sourceTree = "<group>"; };
 		422D268030B5C40800ED7C48 /* Homeview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Homeview.swift; sourceTree = "<group>"; };
 		422D268230B5C6D400ED7C48 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
-		422D268430B5C77400ED7C48 /* RegisterComplete.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterComplete.swift; sourceTree = "<group>"; };
 		422D268630B5CC5600ED7C48 /* Medications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Medications.swift; sourceTree = "<group>"; };
 		422D268830B5D4D900ED7C48 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
 		422D268A30B5D70400ED7C48 /* AppData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppData.swift; sourceTree = "<group>"; };
@@ -90,15 +88,6 @@
 		4266824030B58618000608AD = {
 			isa = PBXGroup;
 			children = (
-				422D268C30B5DA0200ED7C48 /* History.swift */,
-				422D268A30B5D70400ED7C48 /* AppData.swift */,
-				422D268830B5D4D900ED7C48 /* Notifications.swift */,
-				422D268630B5CC5600ED7C48 /* Medications.swift */,
-				422D267C30B5C3C900ED7C48 /* Welcomeview.swift */,
-				422D268230B5C6D400ED7C48 /* RegisterView.swift */,
-				422D268430B5C77400ED7C48 /* RegisterComplete.swift */,
-				422D267E30B5C3EA00ED7C48 /* MedicationSetupView.swift */,
-				422D268030B5C40800ED7C48 /* Homeview.swift */,
 				4266824B30B58618000608AD /* PillPal */,
 				4266825C30B5861B000608AD /* PillPalTests */,
 				4266826630B5861B000608AD /* PillPalUITests */,
@@ -120,6 +109,14 @@
 			isa = PBXGroup;
 			children = (
 				4266824C30B58618000608AD /* PillPalApp.swift */,
+				422D268C30B5DA0200ED7C48 /* History.swift */,
+				422D268A30B5D70400ED7C48 /* AppData.swift */,
+				422D268830B5D4D900ED7C48 /* Notifications.swift */,
+				422D268630B5CC5600ED7C48 /* Medications.swift */,
+				422D267C30B5C3C900ED7C48 /* Welcomeview.swift */,
+				422D268230B5C6D400ED7C48 /* RegisterView.swift */,
+				422D268030B5C40800ED7C48 /* Homeview.swift */,
+				422D267E30B5C3EA00ED7C48 /* MedicationSetupView.swift */,
 				4266825030B5861B000608AD /* Assets.xcassets */,
 				4266825230B5861B000608AD /* Preview Content */,
 			);
@@ -287,7 +284,6 @@
 				422D268330B5C6D400ED7C48 /* RegisterView.swift in Sources */,
 				422D268D30B5DA0200ED7C48 /* History.swift in Sources */,
 				422D268130B5C40800ED7C48 /* Homeview.swift in Sources */,
-				422D268530B5C77400ED7C48 /* RegisterComplete.swift in Sources */,
 				422D267F30B5C3EA00ED7C48 /* MedicationSetupView.swift in Sources */,
 				422D267D30B5C3C900ED7C48 /* Welcomeview.swift in Sources */,
 				422D268B30B5D70400ED7C48 /* AppData.swift in Sources */,

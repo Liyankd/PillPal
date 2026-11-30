@@ -8,7 +8,6 @@ struct RegisterView: View {
     @State private var age = ""
     @State private var condition = ""
     @State private var email = ""
-    @State private var caregiverEmail = ""
 
     @State private var navigateToNextScreen = false
 
@@ -52,20 +51,12 @@ struct RegisterView: View {
                 .textFieldStyle(.roundedBorder)
                 .keyboardType(.emailAddress)
 
-                TextField(
-                    "Caregiver Email (Optional)",
-                    text: $caregiverEmail
-                )
-                .textFieldStyle(.roundedBorder)
-                .keyboardType(.emailAddress)
-
                 Button {
 
                     appData.userName = name
                     appData.age = age
                     appData.condition = condition
                     appData.email = email
-                    appData.caregiverEmail = caregiverEmail
 
                     navigateToNextScreen = true
 
@@ -80,7 +71,7 @@ struct RegisterView: View {
                 }
 
                 NavigationLink(
-                    destination: RegistrationCompleteView(),
+                    destination: MedicationSetupView(),
                     isActive: $navigateToNextScreen
                 ) {
                     EmptyView()

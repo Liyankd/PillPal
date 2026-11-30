@@ -17,7 +17,5 @@ class AppData: ObservableObject {
 
     @Published var email = ""
 
-    @Published var caregiverEmail = ""
-
     @Published var medications: [Medication] = []
 }
